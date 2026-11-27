@@ -1,0 +1,69 @@
+name: 'AROMA-Next-Installer Packager'
+description: 'Automatically fetch the latest AROMA-Next-Installer (ANI) binaries & UI assets and package a flashable Magisk/KSU/APatch, AnyKernel3, or ROM ZIP.'
+author: 'Miustone'
+branding:
+  icon: 'package'
+  color: 'blue'
+
+inputs:
+  source_dir:
+    description: 'Directory containing your module, AnyKernel3 kernel, or ROM files (including META-INF/com/google/android/aroma-config).'
+    required: false
+    default: '.'
+  template:
+    description: 'AROMA-Next base template to merge: magisk | anykernel3 | installer | none'
+    required: false
+    default: 'magisk'
+  aroma_version:
+    description: 'AROMA-Next-Installer release tag to download (e.g. V26.11-RC5 or latest).'
+    required: false
+    default: 'latest'
+  architectures:
+    description: 'Comma-separated AROMA-Next binary architectures to bundle (arm64,arm32,x86_64).'
+    required: false
+    default: 'arm64,arm32'
+  output_zip:
+    description: 'Output path for the packaged flashable ZIP archive.'
+    required: false
+    default: 'dist/aroma-next-package.zip'
+  normalize_lf:
+    description: 'Normalize line endings to LF on shell scripts, Edify configs, and .prop files.'
+    required: false
+    default: 'true'
+  exclude:
+    description: 'Optional newline-separated glob patterns to exclude from source_dir.'
+    required: false
+    default: ''
+  github_token:
+    description: 'Optional GitHub token to avoid unauthenticated API rate limits when fetching releases.'
+    required: false
+    default: ''
+
+outputs:
+  zip_path:
+    description: 'Absolute path to the generated flashable ZIP.'
+    value: ${{ steps.package.outputs.zip_path }}
+  zip_size:
+    description: 'Size of the generated ZIP in bytes.'
+    value: ${{ steps.package.outputs.zip_size }}
+  aroma_release:
+    description: 'Resolved AROMA-Next-Installer release tag used.'
+    value: ${{ steps.package.outputs.aroma_release }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Package with AROMA-Next-Installer
+      id: package
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        INPUT_EXCLUDE: ${{ inputs.exclude }}
+      run: |
+        python3 "${{ github.action_path }}/scripts/package.py" \
+          --source-dir "${{ inputs.source_dir }}" \
+          --template "${{ inputs.template }}" \
+          --aroma-version "${{ inputs.aroma_version }}" \
+          --architectures "${{ inputs.architectures }}" \
+          --output-zip "${{ inputs.output_zip }}" \
+          --normalize-lf "${{ inputs.normalize_lf }}"
