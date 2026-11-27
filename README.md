@@ -45,6 +45,7 @@ All three official companion repositories run **`Miustone/aroma-next-action@v1`*
 | **[`Miustone/ADSD`](https://github.com/Miustone/ADSD)** | `magisk` | **6 pure files** in `module/` *(277 vendored ANI files removed!)* | Full `ANI` + `ANF` + AMOLED Modern + 4-stage automated test suite |
 | **[`Miustone/NLSound`](https://github.com/Miustone/NLSound)** | `magisk` | Audio payload + `aroma-config` + custom `magisk-installer` override *(279 vendored files removed!)* | Full `ANI` + `ANF` + custom override preserved + `sh -n` / ZIP verification |
 | **[`Miustone/AROMA-Next-AnyKernel3`](https://github.com/Miustone/AROMA-Next-AnyKernel3)** | `anykernel3` | Authentic `osm0sis/AnyKernel3` + `aroma-config` + `tools/ak3-aroma.sh` *(277 vendored files removed!)* | Full `ANI` + `ANF` + interactive `slider(...)` ZRAM + Dry-Run Guard |
+| **[`Miustone/SmaliPatcherANI`](https://github.com/Miustone/SmaliPatcherANI)** | `magisk` | On-device `services.jar` patcher + 108 KB native C11 in-recovery DEX patcher *(zero vendored ANI files!)* | Full `ANI` + `ANF` + `0.21s` native recovery patching + 4-stage test suite |
 
 ---
 

@@ -58,6 +58,8 @@ EXEC_NAMES = {
     "lptools_static",
     "snapshotupdater_static",
     "tinymix_ext",
+    "smalipatcher-native-arm64",
+    "smalipatcher-native-arm32",
     "sleep",
 }
 
