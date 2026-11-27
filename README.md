@@ -1,15 +1,50 @@
 # aroma-next-action
 
-Reusable GitHub Action to package **Magisk / KernelSU / APatch modules**, **[AnyKernel3 custom kernels](https://github.com/Miustone/AROMA-Next-AnyKernel3)**, and **Custom ROMs / Mods** with the latest **[AROMA-Next-Installer (`ANI`)](https://github.com/Miustone/AROMA-Next-Installer)** binaries, **AROMA-Next-Filemanager (`ANF`)**, and Material 3 You UI assets — **without committing ~5 MB of binaries into your Git repository!**
+Reusable GitHub Action to package **Magisk / KernelSU / APatch modules**, **[AnyKernel3 custom kernels](https://github.com/Miustone/AROMA-Next-AnyKernel3)**, and **Custom ROMs / Mods** with the latest **[AROMA-Next-Installer (`ANI`)](https://github.com/Miustone/AROMA-Next-Installer)** binaries, **AROMA-Next-Filemanager (`ANF`)**, and Material 3 You UI assets — **without committing ~6 MB of binaries or 270+ UI assets into your Git repository!**
 
 ---
 
-## Why Use `aroma-next-action`?
+## How the Zero-Bloat Magic Works
 
-- **Zero Binaries in Your Repo:** Keep only your own `aroma-config`, `customize.sh`, `module.prop`, `anykernel.sh`, and payload files in Git.
-- **Always Up-to-Date `ANI` + `ANF`:** Automatically downloads the requested (or `latest`) release from [`Miustone/AROMA-Next-Installer`](https://github.com/Miustone/AROMA-Next-Installer/releases) — including 64-bit `arm64-v8a` & `armeabi-v7a` binaries, **AMOLED Modern** Material 3 theme, **17 redesigned icons**, **7 SIL OFL fonts**, and **ANF** built-in.
-- **Zero Windows/CRLF or Permission Bugs:** Automatically normalizes `.sh`, `.edify`, `.prop`, `aroma-config`, and `update-binary` to Unix LF (`\n`) and sets proper `0755` executable bits inside the generated ZIP.
-- **Clean Overlay Merging:** Template base files are laid down first, then your `source_dir` files override them — so you can customize any icon, theme, splash, or script cleanly.
+Normally, shipping an AROMA-powered Android module, kernel, or ROM meant vendoring **~280 files (~6–7 MB)** of compiled `arm64`/`arm32` ELF binaries, themes, fonts, icons, language packs, and boilerplate dispatchers directly into every single Git repo — and manually re-copying them every time `ANI` gets a new feature or display fix.
+
+**`Miustone/aroma-next-action@v1` eliminates all of that completely:**
+
+```text
+  Your Tiny Git Repo (pure source!)             Miustone/AROMA-Next-Installer (Release)
+  ├─ module.prop / customize.sh / anykernel.sh  ├─ arm64-v8a & armeabi-v7a ANI+ANF binaries
+  ├─ META-INF/.../aroma-config                  ├─ AMOLED Modern + 7 Classic Themes
+  └─ (optional) custom scripts/icons/overrides  ├─ 17 Material 3 Icons + 7 SIL OFL Fonts
+                         │                      └─ Magisk/KSU/APatch & Recovery dispatchers
+                         └──────────┬───────────┘
+                                    ▼
+                    [ Miustone/aroma-next-action@v1 ]
+                     1. Fetches requested/latest ANI release
+                     2. Extracts chosen template + architectures
+                     3. Overlays YOUR files on top (your overrides always win!)
+                     4. Normalizes LF line endings & Unix 0755/0644 permissions
+                                    │
+                                    ▼
+            dist/YourProject-AROMA.zip  (Ready to flash in Recovery & Root Apps!)
+```
+
+### What You Get Automatically — Zero Maintenance
+- **Zero Binaries in Git:** Keep **only** your own scripts, configs, and payload files in Git (e.g., `ADSD` dropped **277 vendored files** down to just **6 pure source files**!).
+- **Automatic `ANI` + `ANF` Upgrades:** Pin `aroma_version: latest` and every new release of your module/kernel automatically inherits the latest **60–120Hz DRM/KMS fixes**, **AMOLED Modern Material 3 UI**, **Live Accent Colors**, **PNG screenshots**, **`BOOTMODE=1` Volume Key Selector**, and **ANF Bootloop-Saver**!
+- **Smart Overlay Precedence:** Template defaults are laid down first, then your `source_dir` overlays on top — so overriding a single file (like a custom `magisk-installer`, custom splash, or custom icon) works effortlessly while inheriting everything else.
+- **Zero Windows/CRLF or Permission Bugs:** Automatically strips `\r\n` → `\n` on `.sh`, `.edify`, `.prop`, `aroma-config`, and `update-binary`, and writes exact Unix `0755`/`0644` permissions inside the ZIP.
+
+---
+
+## Live Production Showcases
+
+All three official companion repositories run **`Miustone/aroma-next-action@v1`** in live GitHub Actions CI:
+
+| Repository | Template | What's in Git? | Auto-Bundled in CI |
+| :--- | :--- | :--- | :--- |
+| **[`Miustone/ADSD`](https://github.com/Miustone/ADSD)** | `magisk` | **6 pure files** in `module/` *(277 vendored ANI files removed!)* | Full `ANI` + `ANF` + AMOLED Modern + 4-stage automated test suite |
+| **[`Miustone/NLSound`](https://github.com/Miustone/NLSound)** | `magisk` | Audio payload + `aroma-config` + custom `magisk-installer` override *(279 vendored files removed!)* | Full `ANI` + `ANF` + custom override preserved + `sh -n` / ZIP verification |
+| **[`Miustone/AROMA-Next-AnyKernel3`](https://github.com/Miustone/AROMA-Next-AnyKernel3)** | `anykernel3` | Authentic `osm0sis/AnyKernel3` + `aroma-config` + `tools/ak3-aroma.sh` *(277 vendored files removed!)* | Full `ANI` + `ANF` + interactive `slider(...)` ZRAM + Dry-Run Guard |
 
 ---
 
@@ -99,6 +134,8 @@ Designed for kernels based on **[Miustone/AROMA-Next-AnyKernel3](https://github.
 
 - **[Miustone/AROMA-Next-Installer](https://github.com/Miustone/AROMA-Next-Installer)** — Core `ANI` engine, `ANF` Filemanager & full **[Developer Wiki](https://github.com/Miustone/AROMA-Next-Installer/blob/main/WIKI.md)**
 - **[Miustone/AROMA-Next-AnyKernel3](https://github.com/Miustone/AROMA-Next-AnyKernel3)** — Live custom-kernel installer template (Android 10–16+ GKI 2.0 & Non-GKI)
+- **[Miustone/ADSD](https://github.com/Miustone/ADSD)** — AROMA Dynamic Systemless Debloater (6 pure source files in `module/`)
+- **[Miustone/NLSound](https://github.com/Miustone/NLSound)** — NLSound AROMA-Next Edition (Hi-Fi Audio Module)
 
 ## License
 

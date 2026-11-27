@@ -53,6 +53,11 @@ EXEC_NAMES = {
     "busybox",
     "magiskboot",
     "magiskpolicy",
+    "fec",
+    "httools_static",
+    "lptools_static",
+    "snapshotupdater_static",
+    "tinymix_ext",
     "sleep",
 }
 
