@@ -1,0 +1,56 @@
+name: Sync & Prune ANI Ecosystem Registry
+
+on:
+  schedule:
+    # Weekly refresh & dead-repo pruner (Mondays at 03:00 UTC)
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      extra_repo:
+        description: 'Optional owner/repo to include immediately'
+        required: false
+        default: ''
+  repository_dispatch:
+    types: [aroma-next-register]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ani-registry-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout aroma-next-action
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Discover active aroma-next-action repos & prune dead entries
+        env:
+          GITHUB_TOKEN: ${{ secrets.DISPATCH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          EXTRA="${{ github.event.inputs.extra_repo || github.event.client_payload.repo || '' }}"
+          python3 scripts/sync_registry.py \
+            --out-json registry.json \
+            --out-tsv registry.tsv \
+            --out-md REGISTRY.md \
+            --extra-repo "$EXTRA"
+
+      - name: Commit updated registry if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json registry.tsv REGISTRY.md
+          if git diff --cached --quiet; then
+            echo "Registry already up to date."
+          else
+            git commit -m "chore(registry): sync active aroma-next-action projects [skip ci]"
+            git push origin HEAD:main
+          fi

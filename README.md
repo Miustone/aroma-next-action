@@ -36,6 +36,15 @@ Normally, shipping an AROMA-powered Android module, kernel, or ROM meant vendori
 
 ---
 
+## Automated Ecosystem Registry (`registry.json` & `ANI-Online`)
+
+Every public GitHub repository built with `Miustone/aroma-next-action@v1` is **automatically discovered, verified, and listed** in our live catalog:
+- **[`REGISTRY.md`](REGISTRY.md)** — Human-readable live showcase table of all active `ANI` projects.
+- **[`registry.json`](registry.json)** / **[`registry.tsv`](registry.tsv)** — Machine-readable catalog consumed live by **[`Miustone/ANI-Online`](https://github.com/Miustone/ANI-Online)** (browse, verify & download/install any active `ANI` project directly in Recovery via USB-C LAN or in Magisk / KernelSU / APatch App!).
+- **Weekly Self-Cleaning Pruner (`.github/workflows/registry-sync.yml`):** Automatically removes deleted, archived, or non-`ANI` repositories every Monday at 03:00 UTC. Pass `register: 'false'` in `action.yml` to opt out, or pass `registry_token` for instant post-build refresh pings.
+
+---
+
 ## Live Production Showcases
 
 All official companion repositories run **`Miustone/aroma-next-action@v1`** in live GitHub Actions CI:
