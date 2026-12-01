@@ -38,14 +38,18 @@ Normally, shipping an AROMA-powered Android module, kernel, or ROM meant vendori
 
 ## Live Production Showcases
 
-All three official companion repositories run **`Miustone/aroma-next-action@v1`** in live GitHub Actions CI:
+All official companion repositories run **`Miustone/aroma-next-action@v1`** in live GitHub Actions CI:
 
 | Repository | Template | What's in Git? | Auto-Bundled in CI |
 | :--- | :--- | :--- | :--- |
-| **[`Miustone/ADSD`](https://github.com/Miustone/ADSD)** | `magisk` | **6 pure files** in `module/` *(277 vendored ANI files removed!)* | Full `ANI` + `ANF` + AMOLED Modern + 4-stage automated test suite |
-| **[`Miustone/NLSound`](https://github.com/Miustone/NLSound)** | `magisk` | Audio payload + `aroma-config` + custom `magisk-installer` override *(279 vendored files removed!)* | Full `ANI` + `ANF` + custom override preserved + `sh -n` / ZIP verification |
-| **[`Miustone/AROMA-Next-AnyKernel3`](https://github.com/Miustone/AROMA-Next-AnyKernel3)** | `anykernel3` | Authentic `osm0sis/AnyKernel3` + `aroma-config` + `tools/ak3-aroma.sh` *(277 vendored files removed!)* | Full `ANI` + `ANF` + interactive `slider(...)` ZRAM + Dry-Run Guard |
-| **[`Miustone/SmaliPatcherANI`](https://github.com/Miustone/SmaliPatcherANI)** | `magisk` | On-device `services.jar` patcher + 108 KB native C11 in-recovery DEX patcher *(zero vendored ANI files!)* | Full `ANI` + `ANF` + `0.21s` native recovery patching + 4-stage test suite |
+| **[`Miustone/ANI-Root-AIO`](https://github.com/Miustone/ANI-Root-AIO)** | `anykernel3` | Zero-fork Root AIO dispatcher (`Magisk`, `Kitsune`, `KernelSU`, `KSU-Next`, `SukiSU-Ultra`, `APatch`) | Full `ANI` + native `inputbox()` SuperKey + weekly upstream fetch |
+| **[`Miustone/ANI-RootHiding-AIO`](https://github.com/Miustone/ANI-RootHiding-AIO)** | `magisk` | Zero-fork Modern Root Hiding Stack (18 upstream modules & APKs) | Full `ANI` + `ANF` + daily upstream version-lock CI |
+| **[`Miustone/ANI-Debloater`](https://github.com/Miustone/ANI-Debloater)** | `magisk` | **6 pure files** in `module/` *(277 vendored ANI files removed!)* | Full `ANI` + `ANF` + AMOLED Modern + 4-stage automated test suite |
+| **[`Miustone/ANI-SmaliPatcher`](https://github.com/Miustone/ANI-SmaliPatcher)** | `magisk` | On-device `services.jar` patcher + 108 KB native C11 in-recovery DEX patcher | Full `ANI` + `ANF` + `0.21s` native recovery patching + 4-stage test suite |
+| **[`Miustone/ANI-DFE-RO2RW`](https://github.com/Miustone/ANI-DFE-RO2RW)** | `installer` | Universal `super.img` RO2RW + Disable Force Encryption script & tools | Full `ANI` + `ANF` + interactive headroom slider + 4-stage test suite |
+| **[`Miustone/ANI-DeviceTree-Forge`](https://github.com/Miustone/ANI-DeviceTree-Forge)** | `installer` | On-device recovery/ROM device-tree dumper | Full `ANI` + `ANF` + dual-mode dump pipeline |
+| **[`Miustone/NLSound`](https://github.com/Miustone/NLSound)** | `magisk` | Audio payload + `aroma-config` + custom `magisk-installer` override | Full `ANI` + `ANF` + custom override preserved + `sh -n` / ZIP verification |
+| **[`Miustone/AROMA-Next-AnyKernel3`](https://github.com/Miustone/AROMA-Next-AnyKernel3)** | `anykernel3` | Authentic `osm0sis/AnyKernel3` + `aroma-config` + `tools/ak3-aroma.sh` | Full `ANI` + `ANF` + interactive `slider(...)` ZRAM + Dry-Run Guard |
 
 ---
 
@@ -118,6 +122,7 @@ Designed for kernels based on **[Miustone/AROMA-Next-AnyKernel3](https://github.
 | `architectures` | `arm64,arm32` | Comma-separated `ANI` binaries to bundle (`arm64`, `arm32`, `x86_64`). |
 | `output_zip` | `dist/aroma-next-package.zip` | Path to output flashable ZIP. |
 | `normalize_lf` | `true` | Automatically converts `.sh`, `.edify`, `.prop`, `aroma-config`, and `update-binary` to Unix LF (`\n`). |
+| `check_config` | `true` | Runs the static Edify linter on `aroma-config` (UTF-8, syntax, balanced `if`/`endif`, registered ANI functions, `@icon` warnings). |
 | `exclude` | *(empty)* | Optional newline-separated glob patterns to omit from `source_dir`. |
 | `github_token` | *(empty)* | Pass `${{ secrets.GITHUB_TOKEN }}` to avoid GitHub API rate limits. |
 

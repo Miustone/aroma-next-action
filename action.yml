@@ -30,6 +30,10 @@ inputs:
     description: 'Normalize line endings to LF on shell scripts, Edify configs, and .prop files.'
     required: false
     default: 'true'
+  check_config:
+    description: 'Run static Edify linter on aroma-config (syntax, registered ANI functions, icons, UTF-8).'
+    required: false
+    default: 'true'
   exclude:
     description: 'Optional newline-separated glob patterns to exclude from source_dir.'
     required: false
@@ -66,4 +70,5 @@ runs:
           --aroma-version "${{ inputs.aroma_version }}" \
           --architectures "${{ inputs.architectures }}" \
           --output-zip "${{ inputs.output_zip }}" \
-          --normalize-lf "${{ inputs.normalize_lf }}"
+          --normalize-lf "${{ inputs.normalize_lf }}" \
+          --check-config "${{ inputs.check_config }}"

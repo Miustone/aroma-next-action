@@ -13,11 +13,109 @@ import argparse
 import fnmatch
 import json
 import os
+import re
 import sys
 import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
+
+ANI_REGISTERED_FUNCS = {
+    "setcolor", "ini_set", "ini_get", "calibrate", "calibrate_matrix", "calibtool",
+    "theme", "accent", "is_volkey", "fontload", "fontresload", "loadlang", "lang",
+    "getvar", "setvar", "appendvar", "prependvar", "file_getprop", "prop", "zipprop",
+    "resprop", "sysprop", "property_get", "writetmpfile", "write", "readtmpfile", "read",
+    "ziptotmp", "restotmp", "readfile", "readfile_aroma", "zipread", "resread",
+    "zipexec", "resexec", "run_program", "exec", "anisplash", "splash", "checkbox",
+    "form", "selectbox", "textbox", "viewbox", "checkviewbox", "agreebox", "menubox",
+    "slider", "inputbox", "summary", "preset_save", "preset_load", "sound",
+    "net_status", "require_network", "live_appearance", "install", "filemanager",
+    "alert", "textdialog", "confirm", "getdisksize", "getdiskfree", "getdiskusedpercent",
+    "cmp", "cal", "iif", "exit", "pleasewait", "reboot", "back", "goto", "gotolabel",
+    "include", "eval",
+}
+
+ANI_BUILTIN_ICONS = {
+    "@welcome", "@install", "@installbutton", "@customize", "@personalize", "@apps",
+    "@info", "@alert", "@confirm", "@update", "@license", "@agreement", "@default",
+    "@next", "@back", "@finish", "@menu",
+}
+
+
+def lint_aroma_config_bytes(name: str, raw: bytes) -> None:
+    errors: list[str] = []
+    if len(raw) >= 65536:
+        errors.append(f"{name}: exceeds 65536-byte limit ({len(raw)} bytes)")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise SystemExit(f"[ani-lint] {name}: invalid UTF-8 ({exc})")
+
+    i, n = 0, len(text)
+    in_str, depth = False, 0
+    cur_str: list[str] = []
+    strings: list[str] = []
+    code_chars: list[str] = []
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                cur_str.append(text[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+                strings.append("".join(cur_str))
+                cur_str = []
+                code_chars.append('""')
+                i += 1
+                continue
+            cur_str.append(ch)
+            i += 1
+            continue
+        if ch == "#":
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            cur_str = []
+            i += 1
+            continue
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                errors.append(f"{name}: unmatched ')'")
+                depth = 0
+        code_chars.append(ch)
+        i += 1
+
+    if in_str:
+        errors.append(f"{name}: unterminated string literal")
+    if depth != 0:
+        errors.append(f"{name}: unbalanced parentheses (depth={depth})")
+
+    stripped = "".join(code_chars)
+    ifs = len(re.findall(r"\bif\b", stripped))
+    endifs = len(re.findall(r"\bendif\b", stripped))
+    if ifs != endifs:
+        errors.append(f"{name}: unbalanced if/endif (if={ifs}, endif={endifs})")
+
+    funcs = set(re.findall(r"\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(", stripped)) - {"if"}
+    unknown = sorted(funcs - ANI_REGISTERED_FUNCS)
+    if unknown:
+        errors.append(f"{name}: unregistered Edify function(s): {', '.join(unknown)}")
+
+    for s in strings:
+        if s.startswith("@") and len(s) > 1 and " " not in s and not s.startswith("@center"):
+            if s not in ANI_BUILTIN_ICONS:
+                print(f"[ani-lint WARN] {name}: non-builtin icon '{s}'")
+
+    if errors:
+        raise SystemExit("[ani-lint FAIL]\n  " + "\n  ".join(errors))
+    print(f"[ani-lint OK] {name} ({len(funcs)} funcs, {ifs} if/endif, {len(raw)} bytes)")
 
 UPSTREAM_REPO = "Miustone/AROMA-Next-Installer"
 
@@ -60,6 +158,8 @@ EXEC_NAMES = {
     "tinymix_ext",
     "smalipatcher-native-arm64",
     "smalipatcher-native-arm32",
+    "ksud",
+    "kptools",
     "sleep",
 }
 
@@ -161,6 +261,7 @@ def main() -> None:
     ap.add_argument("--architectures", default="arm64,arm32")
     ap.add_argument("--output-zip", default="dist/aroma-next-package.zip")
     ap.add_argument("--normalize-lf", default="true")
+    ap.add_argument("--check-config", default="true")
     ap.add_argument("--local-release-zip", default="", help="Optional local ANI release ZIP (offline mode)")
     args = ap.parse_args()
 
@@ -170,6 +271,7 @@ def main() -> None:
 
     archs = {a.strip() for a in args.architectures.split(",") if a.strip()}
     norm_lf = args.normalize_lf.strip().lower() in ("1", "true", "yes")
+    check_cfg = args.check_config.strip().lower() in ("1", "true", "yes")
 
     extra_excludes = [line.strip() for line in os.environ.get("INPUT_EXCLUDE", "").splitlines() if line.strip()]
     excludes = DEFAULT_EXCLUDES + extra_excludes
@@ -204,6 +306,11 @@ def main() -> None:
             continue
         data = maybe_normalize_lf(rel, p.read_bytes(), norm_lf)
         entries[rel] = (data, mode_for(rel))
+
+    if check_cfg:
+        cfg_key = "META-INF/com/google/android/aroma-config"
+        if cfg_key in entries:
+            lint_aroma_config_bytes(cfg_key, entries[cfg_key][0])
 
     out_zip = Path(args.output_zip).resolve()
     out_zip.parent.mkdir(parents=True, exist_ok=True)
