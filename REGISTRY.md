@@ -1,6 +1,6 @@
 # AROMA-Next-Installer (`ANI`) — Automated Ecosystem Registry
 
-> **Auto-updated:** `2026-12-01T23:53:55Z` • **Active Projects:** `8`  
+> **Auto-updated:** `2026-12-01T23:57:14Z` • **Active Projects:** `8`  
 > Automatically discovers public GitHub repositories built with [`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action), verifies active `.zip` releases, and prunes deleted/archived projects every week.
 >
 > Consumed live by **[`ANI-Online`](https://github.com/Miustone/ANI-Online)** (flash or download any project below directly in Recovery via USB-C LAN or in Magisk / KernelSU / APatch App!) via [`registry.json`](registry.json) & [`registry.tsv`](registry.tsv).
