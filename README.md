@@ -1,5 +1,9 @@
 # aroma-next-action
 
+> [!IMPORTANT]
+> **NEW in `v1.0.5` (`@v1`) — Universal Root-App Bridge + Native Android Touch GUI (`ANI V26.12-RC4`):**
+> Every ZIP packaged with `Miustone/aroma-next-action@v1` — including **`magisk` modules, `anykernel3` custom kernels, and `installer` mods** — now launches **directly inside Magisk, KernelSU & APatch Manager** with the **full 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio** on Android 10–17+ (auto-injecting a zero-bloat self-cleaning `module.prop` + `SKIPUNZIP=1` `customize.sh` when needed, plus **`handover_to_recovery()`** support for Recovery-only flashes)!
+
 Reusable GitHub Action to package **Magisk / KernelSU / APatch modules**, **[AnyKernel3 custom kernels](https://github.com/Miustone/AROMA-Next-AnyKernel3)**, and **Custom ROMs / Mods** with the latest **[AROMA-Next-Installer (`ANI`)](https://github.com/Miustone/AROMA-Next-Installer)** binaries, **AROMA-Next-Filemanager (`ANF`)**, and Material 3 You UI assets — **without committing ~6 MB of binaries or 270+ UI assets into your Git repository!**
 
 ---
@@ -113,7 +117,7 @@ Designed for kernels based on **[Miustone/AROMA-Next-AnyKernel3](https://github.
         with:
           source_dir: .
           template: installer
-          aroma_version: V26.12-RC3
+          aroma_version: V26.12-RC4
           architectures: arm64,arm32
           output_zip: dist/MyMod-AROMA.zip
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -127,7 +131,7 @@ Designed for kernels based on **[Miustone/AROMA-Next-AnyKernel3](https://github.
 | :--- | :--- | :--- |
 | `source_dir` | `.` | Your repository directory containing `aroma-config`, `customize.sh`, `module.prop`, `anykernel.sh`, etc. Files here override template defaults. |
 | `template` | `magisk` | Base `ANI` template to merge: `magisk`, `anykernel3`, `installer`, or `none`. |
-| `aroma_version` | `latest` | Release tag of `Miustone/AROMA-Next-Installer` (e.g. `V26.12-RC3` or `latest`). |
+| `aroma_version` | `latest` | Release tag of `Miustone/AROMA-Next-Installer` (e.g. `V26.12-RC4` or `latest`). |
 | `architectures` | `arm64,arm32` | Comma-separated `ANI` binaries to bundle (`arm64`, `arm32`, `x86_64`). |
 | `output_zip` | `dist/aroma-next-package.zip` | Path to output flashable ZIP. |
 | `normalize_lf` | `true` | Automatically converts `.sh`, `.edify`, `.prop`, `aroma-config`, and `update-binary` to Unix LF (`\n`). |
