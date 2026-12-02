@@ -30,7 +30,7 @@ Normally, shipping an AROMA-powered Android module, kernel, or ROM meant vendori
 
 ### What You Get Automatically — Zero Maintenance
 - **Zero Binaries in Git:** Keep **only** your own scripts, configs, and payload files in Git (e.g., `ADSD` dropped **277 vendored files** down to just **6 pure source files**!).
-- **Automatic `ANI` + `ANF` Upgrades:** Pin `aroma_version: latest` and every new release of your module/kernel automatically inherits the latest **60–120Hz DRM/KMS fixes**, **AMOLED Modern Material 3 UI**, **Live Accent Colors**, **PNG screenshots**, **`BOOTMODE=1` Volume Key Selector**, and **ANF Bootloop-Saver**!
+- **Automatic `ANI` + `ANF` Upgrades:** Pin `aroma_version: latest` and every new release of your module/kernel automatically inherits the latest **60–120Hz DRM/KMS fixes**, **Native Android `BOOTMODE=1` Touch GUI + Stereo Speaker Audio (`SurfaceControl` + `AudioTrack` inside Magisk / KernelSU / APatch!)**, **AMOLED Modern Material 3 UI**, **Full-Screen Landscape Rotation**, **5 Live Sound Packs**, **PNG screenshots**, automatic **Volume Key Fallback**, and **ANF Bootloop-Saver**!
 - **Smart Overlay Precedence:** Template defaults are laid down first, then your `source_dir` overlays on top — so overriding a single file (like a custom `magisk-installer`, custom splash, or custom icon) works effortlessly while inheriting everything else.
 - **Zero Windows/CRLF or Permission Bugs:** Automatically strips `\r\n` → `\n` on `.sh`, `.edify`, `.prop`, `aroma-config`, and `update-binary`, and writes exact Unix `0755`/`0644` permissions inside the ZIP.
 
@@ -113,7 +113,7 @@ Designed for kernels based on **[Miustone/AROMA-Next-AnyKernel3](https://github.
         with:
           source_dir: .
           template: installer
-          aroma_version: V26.11-RC5
+          aroma_version: V26.12-RC3
           architectures: arm64,arm32
           output_zip: dist/MyMod-AROMA.zip
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -127,11 +127,12 @@ Designed for kernels based on **[Miustone/AROMA-Next-AnyKernel3](https://github.
 | :--- | :--- | :--- |
 | `source_dir` | `.` | Your repository directory containing `aroma-config`, `customize.sh`, `module.prop`, `anykernel.sh`, etc. Files here override template defaults. |
 | `template` | `magisk` | Base `ANI` template to merge: `magisk`, `anykernel3`, `installer`, or `none`. |
-| `aroma_version` | `latest` | Release tag of `Miustone/AROMA-Next-Installer` (e.g. `V26.11-RC5` or `latest`). |
+| `aroma_version` | `latest` | Release tag of `Miustone/AROMA-Next-Installer` (e.g. `V26.12-RC3` or `latest`). |
 | `architectures` | `arm64,arm32` | Comma-separated `ANI` binaries to bundle (`arm64`, `arm32`, `x86_64`). |
 | `output_zip` | `dist/aroma-next-package.zip` | Path to output flashable ZIP. |
 | `normalize_lf` | `true` | Automatically converts `.sh`, `.edify`, `.prop`, `aroma-config`, and `update-binary` to Unix LF (`\n`). |
 | `check_config` | `true` | Runs the static Edify linter on `aroma-config` (UTF-8, syntax, balanced `if`/`endif`, registered ANI functions, `@icon` warnings). |
+| `universal_root_app` | `true` | Auto-injects a zero-bloat self-cleaning `module.prop` + `SKIPUNZIP=1` `customize.sh` bridge into `anykernel3`/`installer` ZIPs lacking `module.prop` so they launch directly inside **Magisk, KernelSU & APatch Manager** with full Touch GUI! |
 | `exclude` | *(empty)* | Optional newline-separated glob patterns to omit from `source_dir`. |
 | `github_token` | *(empty)* | Pass `${{ secrets.GITHUB_TOKEN }}` to avoid GitHub API rate limits. |
 

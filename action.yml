@@ -34,6 +34,10 @@ inputs:
     description: 'Run static Edify linter on aroma-config (syntax, registered ANI functions, icons, UTF-8).'
     required: false
     default: 'true'
+  universal_root_app:
+    description: 'Auto-inject a zero-bloat self-cleaning module.prop + SKIPUNZIP=1 customize.sh bridge for anykernel3/installer ZIPs lacking module.prop so they can be launched directly inside Magisk, KernelSU & APatch Manager.'
+    required: false
+    default: 'true'
   register:
     description: 'Allow public repository to register in the Miustone/aroma-next-action ecosystem registry (for ANI-Online).'
     required: false
@@ -79,7 +83,8 @@ runs:
           --architectures "${{ inputs.architectures }}" \
           --output-zip "${{ inputs.output_zip }}" \
           --normalize-lf "${{ inputs.normalize_lf }}" \
-          --check-config "${{ inputs.check_config }}"
+          --check-config "${{ inputs.check_config }}" \
+          --universal-root-app "${{ inputs.universal_root_app }}"
 
     - name: Notify ANI Ecosystem Registry (optional instant ping)
       if: inputs.register == 'true' && inputs.registry_token != '' && github.event_name != 'pull_request'
