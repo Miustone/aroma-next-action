@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T12:23:15Z",
-  "count": 8,
+  "generated_at": "2026-12-14T18:12:02Z",
+  "count": 9,
   "projects": [
     {
       "repo": "Miustone/ANI-RootHiding-AIO",
@@ -10,11 +10,11 @@
       "description": "All-in-One zero-bloat AROMA-Next-Installer (ANI) auto-updating suite for the Modern Root Hiding Stack (Magisk, KernelSU, APatch & Recovery)",
       "template": "magisk",
       "tag": "latest",
-      "release_name": "ANI-RootHiding-AIO (Latest • 2026-12-06)",
+      "release_name": "ANI-RootHiding-AIO (Latest • 2026-12-11)",
       "zip_name": "ANI-RootHiding-AIO.zip",
       "download_url": "https://github.com/Miustone/ANI-RootHiding-AIO/releases/download/latest/ANI-RootHiding-AIO.zip",
       "sha256_url": "https://github.com/Miustone/ANI-RootHiding-AIO/releases/download/latest/SHA256SUMS.txt",
-      "size_bytes": 37634532,
+      "size_bytes": 37669512,
       "size_mb": "35.9",
       "stars": 4,
       "topics": [
@@ -27,7 +27,7 @@
         "root-hiding",
         "zygisk"
       ],
-      "updated_at": "2026-12-06T20:40:27Z",
+      "updated_at": "2026-12-11T20:25:51Z",
       "homepage": "https://github.com/Miustone/ANI-RootHiding-AIO"
     },
     {
@@ -41,9 +41,9 @@
       "zip_name": "ANI-DT-Forge.zip",
       "download_url": "https://github.com/Miustone/ANI-DeviceTree-Forge/releases/download/latest/ANI-DT-Forge.zip",
       "sha256_url": "https://github.com/Miustone/ANI-DeviceTree-Forge/releases/download/latest/SHA256SUMS.txt",
-      "size_bytes": 3856249,
+      "size_bytes": 3857240,
       "size_mb": "3.7",
-      "stars": 2,
+      "stars": 3,
       "topics": [
         "android",
         "apatch",
@@ -57,7 +57,7 @@
         "orangefox",
         "twrp"
       ],
-      "updated_at": "2026-12-06T20:40:00Z",
+      "updated_at": "2026-12-07T15:37:19Z",
       "homepage": "https://github.com/Miustone/ANI-DeviceTree-Forge"
     },
     {
@@ -149,6 +149,31 @@
       "topics": [],
       "updated_at": "2026-12-06T02:30:21Z",
       "homepage": "https://github.com/Miustone/ANI-Debloater"
+    },
+    {
+      "repo": "Miustone/MARS-SOM-ANI",
+      "name": "MARS-SOM-ANI",
+      "owner": "Miustone",
+      "description": "Miustones Android Restoration Software - Systemless on Memory - AROMA Next Installer (1,412 Universal Props | Audio, Display, Wireless, Camera & Perf)",
+      "template": "magisk",
+      "tag": "v26.12",
+      "release_name": "MARS-SOM-ANI v26.12",
+      "zip_name": "MARS-SOM-ANI.zip",
+      "download_url": "https://github.com/Miustone/MARS-SOM-ANI/releases/download/v26.12/MARS-SOM-ANI.zip",
+      "sha256_url": "",
+      "size_bytes": 3900719,
+      "size_mb": "3.7",
+      "stars": 0,
+      "topics": [
+        "android",
+        "ani",
+        "apatch",
+        "aroma-next-installer",
+        "kernelsu",
+        "magisk-module"
+      ],
+      "updated_at": "2026-12-13T19:06:37Z",
+      "homepage": "https://github.com/Miustone/MARS-SOM-ANI"
     },
     {
       "repo": "Miustone/ANI-DFE-RO2RW",

@@ -1,6 +1,6 @@
 # AROMA-Next-Installer (`ANI`) — Automated Ecosystem Registry
 
-> **Auto-updated:** `2026-12-07T12:23:15Z` • **Active Projects:** `8`  
+> **Auto-updated:** `2026-12-14T18:12:02Z` • **Active Projects:** `9`  
 > Automatically discovers public GitHub repositories built with [`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action), verifies active `.zip` releases, and prunes deleted/archived projects every week.
 >
 > Consumed live by **[`ANI-Online`](https://github.com/Miustone/ANI-Online)** (flash or download any project below directly in Recovery via USB-C LAN or in Magisk / KernelSU / APatch App!) via [`registry.json`](registry.json) & [`registry.tsv`](registry.tsv).
@@ -14,6 +14,7 @@
 | [**`Miustone/AROMA-Next-AnyKernel3`**](https://github.com/Miustone/AROMA-Next-AnyKernel3) | `anykernel3` | [`AROMA-Next-AnyKernel3.zip`](https://github.com/Miustone/AROMA-Next-AnyKernel3/releases/download/latest/AROMA-Next-AnyKernel3.zip) (`latest`) | 6.6 MB | Live interactive custom kernel installer template combining osm0sis/AnyKernel3 with AROMA-Next-Installer (ANI) for Android 10-16+ GKI 2.0 & Non-GKI |
 | [**`Miustone/NLSound`**](https://github.com/Miustone/NLSound) | `magisk` | [`NLSound-v4.5-AROMA-RC5-Next.zip`](https://github.com/Miustone/NLSound/releases/download/v4.5-AROMA-RC5/NLSound-v4.5-AROMA-RC5-Next.zip) (`v4.5-AROMA-RC5`) | 5.5 MB | System-level Android audio enhancement module for Magisk, KernelSU & APatch. Removes DSP limiters, unlocks 4Hz sub-bass, and tunes hardware registers. |
 | [**`Miustone/ANI-Debloater`**](https://github.com/Miustone/ANI-Debloater) | `magisk` | [`ANI-Debloater.zip`](https://github.com/Miustone/ANI-Debloater/releases/download/latest/ANI-Debloater.zip) (`latest`) | 6.8 MB | ANI-Debloater — Dynamic, 100% Systemless Android Debloater powered by AROMA-Next-Installer (ANI) for Magisk, KernelSU, APatch & Custom Recovery |
+| [**`Miustone/MARS-SOM-ANI`**](https://github.com/Miustone/MARS-SOM-ANI) | `magisk` | [`MARS-SOM-ANI.zip`](https://github.com/Miustone/MARS-SOM-ANI/releases/download/v26.12/MARS-SOM-ANI.zip) (`v26.12`) | 3.7 MB | Miustones Android Restoration Software - Systemless on Memory - AROMA Next Installer (1,412 Universal Props \| Audio, Display, Wireless, Camera & Perf) |
 | [**`Miustone/ANI-DFE-RO2RW`**](https://github.com/1ndev-ui/ANI-DFE-RO2RW) | `installer` | [`ANI-DFE-RO2RW.zip`](https://github.com/1ndev-ui/ANI-DFE-RO2RW/releases/download/latest/ANI-DFE-RO2RW.zip) (`latest`) | 15.2 MB | ANI-DFE-RO2RW — Convert Android 10+ dynamic super.img from read-only to read-write & disable forced encryption, powered by AROMA-Next-Installer (ANI) |
 
 ---
